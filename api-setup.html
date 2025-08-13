@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Setup Guide - Travel Destination Explorer</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .api-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f7fafc;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+        .api-section h3 {
+            color: #2d3748;
+            margin-bottom: 1rem;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .warning {
+            background: #fed7d7;
+            border-left-color: #e53e3e;
+            color: #c53030;
+        }
+        .success {
+            background: #c6f6d5;
+            border-left-color: #38a169;
+            color: #2f855a;
+        }
+        a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 API Setup Guide</h1>
+        
+        <div class="api-section warning">
+            <h3>⚠️ Important Notice</h3>
+            <p>This Travel Destination Explorer uses multiple free APIs to provide real-time data. You'll need to obtain API keys for full functionality. The app will work with placeholder data without keys, but live data requires proper API configuration.</p>
+        </div>
+
+        <div class="api-section">
+            <h3>1. Unsplash API (Images)</h3>
+            <p><strong>Purpose:</strong> High-quality destination images</p>
+            <p><strong>Sign up:</strong> <a href="https://unsplash.com/developers" target="_blank">https://unsplash.com/developers</a></p>
+            <p><strong>Free tier:</strong> 50 requests per hour</p>
+            <div class="code-block">
+// In script.js, replace:
+unsplash: {
+  baseUrl: 'https://api.unsplash.com',
+  accessKey: 'YOUR_ACTUAL_UNSPLASH_ACCESS_KEY_HERE'
+}
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>2. OpenTripMap API (Attractions)</h3>
+            <p><strong>Purpose:</strong> Tourist attractions and points of interest</p>
+            <p><strong>Sign up:</strong> <a href="https://opentripmap.io/product" target="_blank">https://opentripmap.io/product</a></p>
+            <p><strong>Free tier:</strong> 1000 requests per day</p>
+            <div class="code-block">
+// In script.js, replace:
+openTripMap: {
+  baseUrl: 'https://api.opentripmap.com/0.1/en/places',
+  apiKey: 'YOUR_ACTUAL_OPENTRIPMAP_API_KEY_HERE'
+}
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h3>3. OpenWeatherMap API (Weather)</h3>
+            <p><strong>Purpose:</strong> Current weather conditions</p>
+            <p><strong>Sign up:</strong> <a href="https://openweathermap.org/api" target="_blank">https://openweathermap.org/api</a></p>
+            <p><strong>Free tier:</strong> 1000 requests per day</p>
+            <div class="code-block">
+// In script.js, replace:
+openWeather: {
+  baseUrl: 'https://api.openweathermap.org/data/2.5',
+  apiKey: 'YOUR_ACTUAL_OPENWEATHER_API_KEY_HERE'
+}
+            </div>
+        </div>
+
+        <div class="api-section success">
+            <h3>4. REST Countries API (No Key Required)</h3>
+            <p><strong>Purpose:</strong> Country information, flags, and basic data</p>
+            <p><strong>Status:</strong> ✅ Already configured - no API key needed!</p>
+        </div>
+
+        <div class="api-section success">
+            <h3>5. World Time API (No Key Required)</h3>
+            <p><strong>Purpose:</strong> Local time information by timezone</p>
+            <p><strong>Status:</strong> ✅ Already configured - no API key needed!</p>
+        </div>
+
+        <div class="api-section">
+            <h3>🚀 Quick Start</h3>
+            <ol>
+                <li>The app works immediately with placeholder data</li>
+                <li>Sign up for the APIs above to get your free keys</li>
+                <li>Replace the placeholder keys in <code>script.js</code></li>
+                <li>Deploy to Netlify or Vercel for live hosting</li>
+            </ol>
+        </div>
+
+        <div class="api-section">
+            <h3>📁 Deployment</h3>
+            <p><strong>Netlify:</strong> Drag and drop your project folder to <a href="https://netlify.com" target="_blank">netlify.com</a></p>
+            <p><strong>Vercel:</strong> Connect your GitHub repo at <a href="https://vercel.com" target="_blank">vercel.com</a></p>
+            <p><strong>GitHub Pages:</strong> Enable Pages in your repository settings</p>
+        </div>
+    </div>
+</body>
+</html>
